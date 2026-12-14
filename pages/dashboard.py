@@ -16,12 +16,15 @@ from services.dashboard_service import load_dashboard_summary
 PRODUCTS_TO_DISPLAY = 12
 PRODUCTS_PER_ROW = 4
 
-# Official GSMS theme
-NAVY_BLUE = "#071B3A"
-ROYAL_BLUE = "#1556A0"
-PREMIUM_ORANGE = "#D6A640"
-LIGHT_BACKGROUND = "#EAF1FA"
+# Official GSMS Premium Theme
+NAVY_BLUE = "#071426"
+ROYAL_BLUE = "#2463A6"
 
+PREMIUM_ORANGE = "#D4A84F"  # Rich metallic gold
+GOLD_LIGHT = "#F7DFA0"      # Champagne highlight
+GOLD_DEEP = "#A87524"       # Deep antique gold
+
+LIGHT_BACKGROUND = "#EAF1FA"
 
 def _display_value(value: int | float | None, prefix: str = "") -> str:
     if value is None:
@@ -192,7 +195,7 @@ def _apply_dashboard_styles() -> None:
         /* Section titles: luminous champagne gold */
         .section-heading,
         .product-gallery-heading {
-            color: #F5D98D !important;
+            color: #F7DFA0 !important;;
             font-family: "Georgia", "Palatino Linotype", serif;
             font-size: 25px;
             font-weight: 800;
@@ -235,7 +238,7 @@ def _apply_dashboard_styles() -> None:
         }
 
         .dashboard-metric-value {
-            color: #FFE6A3 !important;
+            color: #F7DFA0 !important;
             font-size: clamp(27px, 2.2vw, 35px);
             font-weight: 900;
             line-height: 1.08;

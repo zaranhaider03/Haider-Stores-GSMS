@@ -33,6 +33,7 @@ NAVIGATION = {
         "Suppliers",
         "Customers",
         "Purchases",
+        "Point of Sale",
         "Sales History",
         "Inventory",
         "Reports",

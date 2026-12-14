@@ -1,4 +1,3 @@
-
 """Validated CRUD services for categories, products, suppliers and customers."""
 
 from decimal import Decimal, InvalidOperation
@@ -13,13 +12,18 @@ class DataAccessError(RuntimeError):
 
 
 def _execute(operation: Any) -> list[dict]:
+    """Execute a Supabase query and report the original error in the terminal."""
     try:
         response = operation.execute()
         return response.data or []
     except Exception as exc:
+        print("\n========== SUPABASE ORIGINAL ERROR ==========")
+        print("Error Type:", type(exc).__name__)
+        print("Error Details:", repr(exc))
+        print("=============================================\n")
         raise DataAccessError(
-            "Supabase could not complete the operation. "
-            "RLS, authentication, or database constraints may have prevented it."
+            "Supabase operation failed. "
+            "Please check the VS Code terminal for details."
         ) from exc
 
 
@@ -223,6 +227,7 @@ class ProductService:
         selling_price: str | float,
         min_stock_level: str | int,
         is_active: bool = True,
+        current_stock: str | int = 0,
     ) -> list[dict]:
         require_permission(self.role, "products.manage")
 
@@ -242,6 +247,10 @@ class ProductService:
             "min_stock_level": _nonnegative_int(
                 min_stock_level,
                 "Minimum stock level"
+            ),
+            "current_stock": _nonnegative_int(
+                current_stock,
+                "Opening stock"
             ),
             "is_active": bool(is_active),
         }
